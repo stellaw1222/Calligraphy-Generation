@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MBTI × 中国书法｜个性化数字书写</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="title">
+          <h1>MBTI × 中国书法</h1>
+          <p>选择人格类型，输入文字，生成对应风格的数字书写过程。</p>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="panel">
+          <div class="langRow" role="group" aria-label="Language">
+            <button id="langZh" class="langBtn isActive" type="button">中文</button>
+            <button id="langEn" class="langBtn" type="button">English</button>
+          </div>
+
+          <div class="field">
+            <label for="mbti" id="labelMbti">MBTI 类型</label>
+            <select id="mbti">
+              <option>INTJ</option>
+              <option>INTP</option>
+              <option>ENTJ</option>
+              <option>ENTP</option>
+              <option>INFJ</option>
+              <option>INFP</option>
+              <option>ENFJ</option>
+              <option>ENFP</option>
+              <option>ISTJ</option>
+              <option>ISFJ</option>
+              <option>ESTJ</option>
+              <option>ESFJ</option>
+              <option>ISTP</option>
+              <option>ISFP</option>
+              <option>ESTP</option>
+              <option>ESFP</option>
+            </select>
+          </div>
+
+          <div id="modeZh">
+            <div class="field">
+              <label for="text" id="labelTextZh">要书写的内容</label>
+              <textarea id="text" rows="2" placeholder="例如：风调雨顺 / 但愿人长"></textarea>
+              <div class="hint" id="hintZh">仅支持 1–4 个汉字（四字成语/短语）。</div>
+            </div>
+          </div>
+
+          <div id="modeEn" class="hidden">
+            <div class="field">
+              <label for="textEn" id="labelTextEn">English Input</label>
+              <textarea id="textEn" rows="3" placeholder="e.g. Mountains and rivers / Peace and joy"></textarea>
+              <div class="hint" id="hintEn">Text will be translated into Chinese and rendered as calligraphy.</div>
+            </div>
+            <div class="field">
+              <label for="textZhFromEn" id="labelTranslated">中文译文（可编辑）</label>
+              <textarea id="textZhFromEn" rows="2" placeholder="请调整为 1–4 个汉字（例如：平安喜乐）"></textarea>
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button id="generate" class="primary">生成</button>
+            <button id="reset" disabled>重置</button>
+            <button id="download" disabled>导出 PNG</button>
+          </div>
+
+          <div class="legend" id="legend"></div>
+        </section>
+
+        <section class="stage">
+          <div class="canvasWrap">
+            <canvas id="canvas" width="1000" height="700"></canvas>
+          </div>
+          <div class="status" id="status">就绪</div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
